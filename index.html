@@ -1,140 +1,885 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Smart QR Review — DitCraft</title>
-  <meta name="description" content="Stand QR meja kasir yang mengajak pelanggan puas menulis ulasan bintang 5 di Google Maps, sekaligus menampung masukan privat langsung ke WhatsApp manajemen.">
-  <link rel="icon" type="image/jpeg" href="./assets/ditcraft-logo.jpg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'surface': '#0D1714',
-            'on-surface': '#E6F0EB',
-            'on-surface-muted': '#A7BBB1',
-            'surface-panel': '#14231E',
-            'surface-hover': '#1A2D26',
-            'outline': '#233A31',
-            'primary': '#4FBF8B',
-            'on-primary': '#0D1714',
-            'primary-hover': '#5FD09B',
-          },
-          fontFamily: {
-            'headline': ['"Space Grotesk"', 'sans-serif'],
-            'body': ['"Figtree"', 'sans-serif'],
-            'mono': ['"Space Mono"', 'monospace'],
-          }
-        }
-      }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DitCraft Review — Smart QR Ulasan Google Maps &amp; Masukan Pelanggan</title>
+  <meta name="description" content="Bantu pelanggan puas menulis ulasan bintang 5 di Google Maps dengan satu scan QR, sekaligus tampung masukan kurang puas secara privat ke WhatsApp manajemen." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#0B1120" />
+  <link rel="canonical" href="https://review.acrossthis.net/" />
+
+  <meta property="og:site_name" content="DitCraft Review" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://review.acrossthis.net/" />
+  <meta property="og:title" content="DitCraft Review — Smart QR Ulasan Google Maps" />
+  <meta property="og:description" content="Satu QR di meja kasir untuk mengarahkan pelanggan puas ke Google Maps dan menangkap masukan perbaikan secara privat." />
+  <meta property="og:image" content="https://review.acrossthis.net/assets/ditcraft-logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" type="image/jpeg" href="./assets/ditcraft-logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "DitCraft Review",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "url": "https://review.acrossthis.net/",
+    "description": "Aplikasi web Smart QR untuk mengumpulkan ulasan Google Maps dan masukan pelanggan secara privat.",
+    "offers": {
+      "@type": "Offer",
+      "price": "149000",
+      "priceCurrency": "IDR",
+      "availability": "https://schema.org/InStock",
+      "url": "https://review.acrossthis.net/"
+    },
+    "creator": {
+      "@type": "Organization",
+      "name": "DitCraft",
+      "url": "https://ditcraft.acrossthis.net/"
     }
+  }
   </script>
+
   <style>
+    :root {
+      --bg: #0B1120;
+      --bg-elevated: #0F172A;
+      --border: #1D2C47;
+      --border-strong: #2A3F63;
+      --primary: #2FB0EA;
+      --primary-hover: #189AD8;
+      --spark: #14B484;
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --ink-dark: #06131F;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--bg); color: var(--text); }
     body {
-      background-color: #0D1714;
-      color: #E6F0EB;
-      font-family: "Figtree", sans-serif;
+      font-family: 'Figtree', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 {
+      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      text-wrap: balance;
+    }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border-strong);
+    }
+    .brand-sub {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--primary);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--primary);
+      color: var(--ink-dark);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .link-subtle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 0.18s ease;
+    }
+    .link-subtle:hover { color: var(--text); }
+
+    /* Hero — Zero gridlines, smooth brand ambient light */
+    .hero {
+      background:
+        radial-gradient(640px circle at 76% 35%, rgba(47, 176, 234, 0.11), transparent 65%),
+        radial-gradient(480px circle at 18% 85%, rgba(20, 180, 132, 0.05), transparent 60%);
+      border-bottom: 1px solid var(--border);
+      padding: 80px 0 96px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.4vw, 3.1rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .hero-sub {
+      margin-top: 18px;
+      font-size: 16px;
+      color: var(--muted);
+      max-width: 460px;
+    }
+    .hero-actions {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 22px;
+    }
+    .hero-meta {
+      margin-top: 26px;
+      font-family: 'Space Mono', monospace;
+      font-size: 11.5px;
+      color: var(--dim);
+    }
+
+    /* Interactive Phone Mockup */
+    .phone-stage {
+      display: flex;
+      justify-content: center;
+    }
+    .phone-shell {
+      width: 100%;
+      max-width: 336px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-strong);
+      border-radius: 30px;
+      padding: 12px;
+      box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.65);
+    }
+    .phone-screen {
+      background: #F8FAFC;
+      color: #0F172A;
+      border-radius: 20px;
+      padding: 20px 18px 18px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: #64748B;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #E2E8F0;
+    }
+    .clinic-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .clinic-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: #0F172A;
+      color: #2FB0EA;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .clinic-id h3 { font-size: 14px; color: #0F172A; }
+    .clinic-id p { font-size: 11px; color: #64748B; }
+
+    .star-box {
+      margin-top: 16px;
+      text-align: center;
+      padding: 14px 10px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-radius: 14px;
+    }
+    .star-box p { font-size: 12.5px; font-weight: 600; color: #0F172A; }
+    .stars-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+      color: #CBD5E1;
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+    .star-btn:hover { transform: scale(1.14); }
+    .star-btn.active { color: #F59E0B; }
+    .star-btn svg { width: 28px; height: 28px; fill: currentColor; display: block; }
+    .star-caption {
+      margin-top: 6px;
+      font-family: 'Space Mono', monospace;
+      font-size: 10px;
+      color: #64748B;
+    }
+
+    .sim-output {
+      margin-top: 14px;
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 12px;
+      background: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      transition: all 0.2s ease;
+    }
+    .sim-output.private {
+      background: #F0F9FF;
+      border-color: #BAE6FD;
+      color: #0C4A6E;
+    }
+    .sim-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 12.5px;
+      margin-bottom: 3px;
+    }
+    .phone-cta {
+      margin-top: 14px;
+      display: block;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 10px;
+      background: #0F172A;
+      color: #FFFFFF;
+      transition: background 0.16s ease;
+    }
+    .phone-cta:hover { background: #1E293B; }
+
+    /* Story Sections */
+    .section {
+      padding: 96px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    .section-h2 {
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text);
+    }
+    .section-body {
+      margin-top: 14px;
+      font-size: 15.5px;
+      color: var(--muted);
+      max-width: 440px;
+    }
+
+    /* Clean Open Branching Flow (NO boxed card grid) */
+    .flow-wrap {
+      padding: 8px 0 8px 24px;
+      border-left: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .flow-node {
+      position: relative;
+      padding-left: 16px;
+    }
+    .flow-dot {
+      position: absolute;
+      left: -30px;
+      top: 6px;
+      width: 11px;
+      height: 11px;
+      border-radius: 99px;
+      border: 2px solid var(--bg);
+    }
+    .flow-dot.green { background: var(--spark); box-shadow: 0 0 12px rgba(20, 180, 132, 0.65); }
+    .flow-dot.blue { background: var(--primary); box-shadow: 0 0 12px rgba(47, 176, 234, 0.65); }
+    .flow-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    .flow-tag.green { color: var(--spark); }
+    .flow-tag.blue { color: var(--primary); }
+    .flow-node h3 { font-size: 18px; color: var(--text); }
+    .flow-node p { margin-top: 6px; font-size: 14px; color: var(--muted); max-width: 400px; }
+
+    /* Realistic A5 Desk Stand Mockup */
+    .stand-stage {
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+      border-radius: 20px;
+      background: radial-gradient(circle at 50% 42%, rgba(47, 176, 234, 0.13), transparent 65%), var(--bg-elevated);
+    }
+    .a5-stand {
+      width: 100%;
+      max-width: 268px;
+      background: #FFFFFF;
+      color: #0F172A;
+      border-radius: 14px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: 0 28px 50px -16px rgba(0, 0, 0, 0.7);
+      position: relative;
+    }
+    .a5-stand::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: -9px;
+      height: 9px;
+      background: linear-gradient(to bottom, #CBD5E1, #64748B);
+      border-radius: 0 0 8px 8px;
+    }
+    .stand-badge {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #0284C7;
+      background: #E0F2FE;
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+    .stand-title {
+      margin-top: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .stand-qr {
+      margin: 16px auto 12px;
+      width: 126px;
+      height: 126px;
+      padding: 10px;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .stand-stars { color: #F59E0B; letter-spacing: 2px; font-size: 14px; }
+    .stand-foot { margin-top: 5px; font-size: 11px; color: #64748B; }
+
+    /* Open Editorial Pricing Section (ZERO floating boxes) */
+    .offer-band {
+      padding: 96px 0;
+      background: linear-gradient(to bottom, rgba(15, 23, 42, 0.65), var(--bg));
+    }
+    .offer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: end;
+    }
+    .price-figure {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2.4rem, 4vw, 3.3rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-top: 8px;
+    }
+    .price-note {
+      margin-top: 10px;
+      font-family: 'Space Mono', monospace;
+      font-size: 12px;
+      color: var(--spark);
+    }
+    .offer-list {
+      margin-top: 24px;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+    .offer-list li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 99px;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .offer-right {
+      padding-left: 44px;
+      border-left: 1px solid var(--border);
+    }
+    .offer-right h3 { font-size: 22px; color: var(--text); }
+    .offer-right p { margin-top: 10px; font-size: 14.5px; color: var(--muted); max-width: 380px; }
+    .offer-actions { margin-top: 22px; }
+
+    /* Clean Minimal Studio Footer (NO phone number exposed) */
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      padding: 56px 0 36px;
+    }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .footer-brand-desc {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 280px;
+    }
+    .footer-cols {
+      display: flex;
+      gap: 64px;
+    }
+    .footer-col h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 11px;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dim);
+      margin-bottom: 12px;
+    }
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .footer-col a:hover { color: var(--text); }
+    .footer-bottom {
+      margin-top: 44px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--dim);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 880px) {
+      .nav-links { display: none; }
+      .hero { padding: 56px 0 72px; }
+      .section, .offer-band { padding: 68px 0; }
+      .hero-grid, .split-grid, .offer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .offer-right { padding-left: 0; border-left: none; border-top: 1px solid var(--border); padding-top: 28px; }
+      .footer-cols { gap: 44px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+      .reveal { opacity: 1; transform: none; transition: none; }
     }
   </style>
 </head>
-<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary min-h-screen flex flex-col">
+<body>
 
-  <!-- Header -->
-  <header class="w-full border-b border-outline bg-surface/95 backdrop-blur-md sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-[72px] flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="https://ditcraft.acrossthis.net" class="inline-flex items-center gap-2 font-headline text-[19px] font-semibold text-on-surface hover:text-primary transition-colors">
-          <img src="./assets/ditcraft-logo.jpg" alt="DitCraft" class="w-7 h-7 rounded object-cover border border-outline">
-          <span>DitCraft</span>
-        </a>
-        <span class="text-outline">/</span>
-        <span class="font-mono text-[13px] text-primary">review</span>
-      </div>
+  <header>
+    <div class="container nav-inner">
+      <a href="https://ditcraft.acrossthis.net/" data-studio-link class="brand">
+        <img src="./assets/ditcraft-logo.jpg" alt="DitCraft" width="32" height="32" />
+        <span>DitCraft</span>
+        <span class="brand-sub">/ Review</span>
+      </a>
 
-      <a href="https://wa.me/6285248055585?text=Halo%20Adit%20DitCraft%2C%20saya%20mau%20minta%20demo%20Smart%20QR%20Review%20gratis%20buat%20usaha%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 sm:px-5 py-2 min-h-[42px] bg-primary text-on-primary rounded font-body text-[14px] font-semibold hover:bg-primary-hover transition-colors cursor-pointer">
-        Minta Demo Gratis
+      <nav class="nav-links" aria-label="Navigasi produk">
+        <a href="#cara-kerja">Cara Kerja</a>
+        <a href="#stand-qr">Stand QR</a>
+        <a href="#harga">Harga</a>
+        <a href="https://ditcraft.acrossthis.net/" data-studio-link>Studio Utama</a>
+      </nav>
+
+      <a
+        href="https://wa.me/6285248055585?text=Halo%20DitCraft%2C%20saya%20mau%20minta%20demo%20gratis%20DitCraft%20Review%20untuk%20usaha%20saya."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-primary"
+      >
+        Minta Demo
       </a>
     </div>
   </header>
 
-  <main class="flex-1">
-    <!-- Hero -->
-    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 sm:py-20">
-      <div class="max-w-3xl space-y-6">
-        <span class="font-mono text-[13px] text-primary">// ditcraft product · smart qr review</span>
-        <h1 class="font-headline text-[34px] sm:text-[52px] leading-[1.14] tracking-[-0.02em] font-bold text-on-surface text-balance">
-          Stand QR meja kasir untuk tambah ulasan Google Maps &amp; tangani keluhan lebih cepat.
-        </h1>
-        <p class="font-body text-[17px] sm:text-[18px] leading-[28px] text-on-surface-muted max-w-2xl">
-          Pelanggan puas (4–5 bintang) langsung diarahkan ke kotak tulis ulasan Google Maps dengan contoh kalimat siap salin. Masukan 1–3 bintang ditampung privat ke WhatsApp manajemen.
-        </p>
+  <main>
+    <!-- ===================================================== -->
+    <!-- HERO + INTERACTIVE LIVE PREVIEW                       -->
+    <!-- ===================================================== -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Produk Siap Pakai</p>
+          <h1>Kumpulkan ulasan bintang 5 di Google Maps dengan satu QR.</h1>
+          <p class="hero-sub">
+            Taruh di meja kasir. Pelanggan puas langsung dibantu menulis ulasan, masukan kurang puas masuk privat ke WhatsApp manajemen.
+          </p>
 
-        <div class="pt-2 flex flex-wrap items-center gap-3">
-          <a href="./r/?c=demo-klinik" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[48px] bg-primary text-on-primary rounded font-body text-[15px] font-semibold hover:bg-primary-hover transition-colors cursor-pointer">
-            <span>Coba Demo Interaktif</span>
-            <span aria-hidden="true">&rarr;</span>
-          </a>
-          <a href="https://wa.me/6285248055585?text=Halo%20Adit%20DitCraft%2C%20boleh%20buatin%20demo%20Smart%20QR%20Review%20pakai%20nama%20usaha%20saya%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-2.5 min-h-[48px] bg-surface-panel border border-outline text-on-surface rounded font-body text-[15px] font-semibold hover:bg-surface-hover transition-colors cursor-pointer">
-            Buatkan pakai nama usaha saya
-          </a>
+          <div class="hero-actions">
+            <a href="./r/?c=demo-klinik" class="btn-primary">
+              <span>Coba Demo Penuh</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="#cara-kerja" class="link-subtle">
+              <span>Pelajari alurnya</span>
+              <span aria-hidden="true">&darr;</span>
+            </a>
+          </div>
+
+          <p class="hero-meta">Sekali bayar Rp 149.000 &middot; Aktif dalam 24 jam</p>
+        </div>
+
+        <div class="phone-stage">
+          <div class="phone-shell">
+            <div class="phone-screen">
+              <div>
+                <div class="phone-topbar">
+                  <span>simulasi</span>
+                  <span>ketuk bintang 1–5</span>
+                </div>
+
+                <div class="clinic-id">
+                  <div class="clinic-avatar">KS</div>
+                  <div>
+                    <h3>Klinik Gigi Sehat</h3>
+                    <p>Penilaian Pelayanan</p>
+                  </div>
+                </div>
+
+                <div class="star-box">
+                  <p>Bagaimana pelayanan kami hari ini?</p>
+                  <div class="stars-row" id="hero-stars" role="group" aria-label="Pilih bintang 1 sampai 5">
+                    <button type="button" class="star-btn active" data-star="1" aria-label="1 bintang"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg></button>
+                    <button type="button" class="star-btn active" data-star="2" aria-label="2 bintang"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg></button>
+                    <button type="button" class="star-btn active" data-star="3" aria-label="3 bintang"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg></button>
+                    <button type="button" class="star-btn active" data-star="4" aria-label="4 bintang"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg></button>
+                    <button type="button" class="star-btn active" data-star="5" aria-label="5 bintang"><svg viewBox="0 0 24 24"><path d="M12 2.4l2.92 5.92 6.53.95-4.72 4.6 1.11 6.5L12 17.3l-5.84 3.07 1.11-6.5-4.72-4.6 6.53-.95L12 2.4z"/></svg></button>
+                  </div>
+                  <div class="star-caption" id="hero-star-caption">5 bintang · coba ketuk bintang 2</div>
+                </div>
+
+                <div class="sim-output" id="hero-sim-output">
+                  <div class="sim-title">Langsung ke Google Maps</div>
+                  <div>Muncul contoh kalimat siap salin lalu terbuka kotak ulasan bisnis Anda.</div>
+                </div>
+              </div>
+
+              <a href="./r/?c=demo-klinik" class="phone-cta">Buka Demo Lengkap &rarr;</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Spec Rows -->
-    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-12 border-t border-outline">
-      <h2 class="font-headline text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] mb-8">Yang Anda Dapatkan</h2>
-      <ul class="divide-y divide-outline border-t border-b border-outline">
-        <li class="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-          <span class="md:col-span-4 font-mono text-[14px] text-primary">01 · Link Permanen</span>
-          <p class="md:col-span-8 text-[16px] text-on-surface-muted">Halaman penilaian ringan dibuka di browser HP tanpa aplikasi, memakai nama, alamat, warna, dan logo usaha Anda.</p>
-        </li>
-        <li class="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-          <span class="md:col-span-4 font-mono text-[14px] text-primary">02 · Google Maps Compliant</span>
-          <p class="md:col-span-8 text-[16px] text-on-surface-muted">4–5 bintang langsung ke kotak tulis ulasan Google Maps + tombol salin cepat. 1–3 bintang ke form WA privat dengan tetap menyediakan tautan netral Maps sesuai kebijakan Google.</p>
-        </li>
-        <li class="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-          <span class="md:col-span-4 font-mono text-[14px] text-primary">03 · File Desain Stand QR A5</span>
-          <p class="md:col-span-8 text-[16px] text-on-surface-muted">Desain stand meja resepsionis siap cetak (PDF/PNG) yang tinggal diprint di percetakan terdekat dan ditaruh di meja kasir.</p>
-        </li>
-        <li class="py-6 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline">
-          <span class="md:col-span-4 font-mono text-[14px] text-primary">04 · Biaya Transparan</span>
-          <p class="md:col-span-8 text-[16px] text-on-surface"><strong class="text-primary">Rp 149.000 sekali bayar</strong> (promo 5 klien pertama, tanpa biaya bulanan). Lihat demo gratis dulu, bayar setelah versi final disetujui.</p>
-        </li>
-      </ul>
+    <!-- ===================================================== -->
+    <!-- SECTION 1 — CARA KERJA (VISUAL DUAL PATH)             -->
+    <!-- ===================================================== -->
+    <section id="cara-kerja" class="section">
+      <div class="container split-grid reveal">
+        <div>
+          <p class="eyebrow">Cara Kerja</p>
+          <h2 class="section-h2">Satu QR, dua jalur otomatis.</h2>
+          <p class="section-body">
+            Memudahkan pelanggan puas memberi bintang 5 sekaligus memberi ruang privat bagi masukan perbaikan, tetap sesuai panduan Google Maps.
+          </p>
+        </div>
+
+        <div class="flow-wrap">
+          <div class="flow-node">
+            <span class="flow-dot green"></span>
+            <div class="flow-tag green">4 – 5 Bintang</div>
+            <h3>Diarahkan ke Google Maps</h3>
+            <p>Pelanggan tinggal menyalin contoh kalimat ulasan lalu menempelkannya di kotak ulasan Google Maps Anda.</p>
+          </div>
+
+          <div class="flow-node">
+            <span class="flow-dot blue"></span>
+            <div class="flow-tag blue">1 – 3 Bintang</div>
+            <h3>Masukan privat ke manajemen</h3>
+            <p>Terkirim langsung ke WhatsApp pengelola agar keluhan segera diselesaikan, tetap disertai tautan netral ke Maps.</p>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Bottom CTA -->
-    <section class="max-w-5xl mx-auto px-5 sm:px-8 py-14 border-t border-outline">
-      <div class="bg-surface-panel border border-outline rounded p-7 sm:p-9 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-        <div class="space-y-1.5">
-          <h2 class="font-headline text-[24px] font-semibold text-on-surface">Siap dicoba pakai nama usaha Anda?</h2>
-          <p class="text-[15px] text-on-surface-muted">Kirim nama usaha via WhatsApp — contoh demonya kami siapkan gratis.</p>
+    <!-- ===================================================== -->
+    <!-- SECTION 2 — VISUAL STAND QR A5                        -->
+    <!-- ===================================================== -->
+    <section id="stand-qr" class="section">
+      <div class="container split-grid reveal">
+        <div class="stand-stage">
+          <div class="a5-stand" aria-label="Contoh desain stand QR meja kasir A5">
+            <span class="stand-badge">Nama Usaha Anda</span>
+            <div class="stand-title">Puas dengan layanan kami hari ini?</div>
+            <div class="stand-qr">
+              <svg viewBox="0 0 100 100" width="104" height="104" fill="#0F172A" aria-hidden="true">
+                <rect x="4" y="4" width="28" height="28" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+                <rect x="13" y="13" width="10" height="10" rx="1.5"/>
+                <rect x="68" y="4" width="28" height="28" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+                <rect x="77" y="13" width="10" height="10" rx="1.5"/>
+                <rect x="4" y="68" width="28" height="28" rx="4" fill="none" stroke="#0F172A" stroke-width="6"/>
+                <rect x="13" y="77" width="10" height="10" rx="1.5"/>
+                <rect x="42" y="8" width="8" height="8" rx="1"/>
+                <rect x="54" y="16" width="8" height="8" rx="1"/>
+                <rect x="42" y="28" width="16" height="8" rx="1"/>
+                <rect x="8" y="44" width="12" height="8" rx="1"/>
+                <rect x="28" y="44" width="10" height="16" rx="1"/>
+                <rect x="46" y="44" width="14" height="14" rx="2" fill="#2FB0EA"/>
+                <rect x="68" y="44" width="12" height="8" rx="1"/>
+                <rect x="86" y="44" width="10" height="18" rx="1"/>
+                <rect x="44" y="66" width="12" height="10" rx="1"/>
+                <rect x="64" y="66" width="14" height="12" rx="1"/>
+                <rect x="84" y="70" width="12" height="10" rx="1"/>
+                <rect x="44" y="84" width="22" height="10" rx="1"/>
+                <rect x="74" y="86" width="20" height="8" rx="1"/>
+              </svg>
+            </div>
+            <div class="stand-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p class="stand-foot">Scan kamera HP &middot; Cukup 15 detik</p>
+          </div>
         </div>
-        <a href="https://wa.me/6285248055585?text=Halo%20Adit%20DitCraft%2C%20saya%20mau%20minta%20demo%20Smart%20QR%20Review%20gratis." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 min-h-[48px] bg-primary text-on-primary rounded font-body text-[15px] font-semibold hover:bg-primary-hover transition-colors shrink-0 cursor-pointer">
-          Chat WhatsApp
-        </a>
+
+        <div>
+          <p class="eyebrow">Desain Stand QR</p>
+          <h2 class="section-h2">Siap cetak untuk meja resepsionis.</h2>
+          <p class="section-body">
+            Sudah termasuk halaman penilaian permanen dengan logo dan warna usaha Anda, serta file cetak Stand QR ukuran A5 siap print di percetakan terdekat.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- SECTION 3 — OPEN OFFER BAND (ZERO SLOPPY BOXES)       -->
+    <!-- ===================================================== -->
+    <section id="harga" class="offer-band">
+      <div class="container offer-grid reveal">
+        <div>
+          <p class="eyebrow">Biaya</p>
+          <div class="price-figure">Rp 149.000</div>
+          <p class="price-note">Sekali bayar &middot; promo 5 klien pertama</p>
+
+          <ul class="offer-list">
+            <li><span class="dot"></span> Link permanen custom logo &amp; warna usaha</li>
+            <li><span class="dot"></span> File desain Stand QR A5 siap cetak</li>
+            <li><span class="dot"></span> Bayar setelah contoh final Anda setujui</li>
+          </ul>
+        </div>
+
+        <div class="offer-right">
+          <h3>Coba dulu pakai nama usaha Anda.</h3>
+          <p>
+            Kirim nama usaha Anda untuk dibuatkan contoh demo gratis yang langsung bisa dicoba di HP.
+          </p>
+          <div class="offer-actions">
+            <a
+              href="https://wa.me/6285248055585?text=Halo%20DitCraft%2C%20saya%20ingin%20dibuatkan%20demo%20gratis%20DitCraft%20Review%20pakai%20nama%20usaha%20saya."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              <span>Minta Demo Gratis</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="border-t border-outline bg-surface">
-    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[13px] text-on-surface-muted">
-      <span><strong class="text-on-surface font-headline">DitCraft</strong> &middot; Studio aplikasi web &amp; website kustom untuk usaha lokal.</span>
-      <div class="flex items-center gap-5 font-mono text-[12px]">
-        <a href="https://ditcraft.acrossthis.net" class="hover:text-on-surface transition-colors">&larr; ditcraft.acrossthis.net</a>
-        <a href="./r/?c=demo-klinik" class="text-primary hover:text-primary-hover transition-colors">demo interaktif</a>
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="https://ditcraft.acrossthis.net/" data-studio-link class="brand">
+            <img src="./assets/ditcraft-logo.jpg" alt="DitCraft" width="28" height="28" />
+            <span>DitCraft</span>
+          </a>
+          <p class="footer-brand-desc">
+            Produk siap pakai buatan DitCraft, studio pengembangan aplikasi web custom di Indonesia.
+          </p>
+        </div>
+
+        <div class="footer-cols">
+          <div class="footer-col">
+            <h4>Produk</h4>
+            <ul>
+              <li><a href="#cara-kerja">Cara Kerja</a></li>
+              <li><a href="#stand-qr">Stand QR</a></li>
+              <li><a href="#harga">Harga</a></li>
+              <li><a href="./r/?c=demo-klinik">Demo</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Studio</h4>
+            <ul>
+              <li><a href="https://ditcraft.acrossthis.net/" data-studio-link>Beranda DitCraft</a></li>
+              <li><a href="https://ditcraft.acrossthis.net/faq" data-studio-faq>FAQ</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 DitCraft. Seluruh hak cipta dilindungi.</span>
+        <span>Indonesia</span>
       </div>
     </div>
   </footer>
 
+  <script>
+    (() => {
+      // Rewrite studio links seamlessly when previewing locally
+      if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') {
+        document.querySelectorAll('[data-studio-link]').forEach((a) => a.setAttribute('href', 'http://127.0.0.1:4321/'));
+        document.querySelectorAll('[data-studio-faq]').forEach((a) => a.setAttribute('href', 'http://127.0.0.1:4321/faq/'));
+      }
+
+      const stars = document.querySelectorAll('#hero-stars .star-btn');
+      const caption = document.getElementById('hero-star-caption');
+      const output = document.getElementById('hero-sim-output');
+
+      const renderState = (rating) => {
+        stars.forEach((btn) => {
+          btn.classList.toggle('active', Number(btn.getAttribute('data-star')) <= rating);
+        });
+
+        if (rating >= 4) {
+          caption.textContent = `${rating} bintang · diarahkan ke Google Maps`;
+          output.className = 'sim-output';
+          output.innerHTML = `
+            <div class="sim-title">Langsung ke Google Maps</div>
+            <div>Muncul contoh kalimat siap salin lalu terbuka kotak ulasan bisnis Anda.</div>
+          `;
+        } else {
+          caption.textContent = `${rating} bintang · masuk privat ke manajemen`;
+          output.className = 'sim-output private';
+          output.innerHTML = `
+            <div class="sim-title">Masukan privat ke WhatsApp</div>
+            <div>Keluhan dikirim langsung ke pengelola agar segera ditangani, tetap ada tautan netral Maps.</div>
+          `;
+        }
+      };
+
+      stars.forEach((btn) => btn.addEventListener('click', () => renderState(Number(btn.getAttribute('data-star')))));
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (reduced || !('IntersectionObserver' in window)) {
+        els.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14 }
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    })();
+  </script>
 </body>
 </html>
