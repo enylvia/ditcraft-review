@@ -1,0 +1,68 @@
+{
+  "demo-klinik": {
+    "name": "Klinik Gigi Sehat Prima",
+    "subtitle": "Contoh Demo Interaktif DitCraft",
+    "address": "Jl. Contoh Raya No. 12, Indonesia",
+    "place_id": "ChIJ-W10RCFZHS4RFWVdZoYCb0Y",
+    "whatsapp": "6285248055585",
+    "theme": "teal",
+    "logo_url": "",
+    "is_demo": true,
+    "hints": [
+      "Dokternya ramah dan penjelasannya jelas",
+      "Klinik bersih, nyaman, dan pelayanannya cepat",
+      "Perawatan gigi nyaman dan sangat profesional"
+    ],
+    "issues": [
+      "Waktu tunggu",
+      "Pelayanan admin",
+      "Penjelasan tindakan",
+      "Kenyamanan ruang",
+      "Lainnya"
+    ]
+  },
+  "irene-dental": {
+    "name": "Irene Dental Care",
+    "subtitle": "by drg. Irene Roymond",
+    "address": "Jl. Putri Dara Nante No. 60c, Pontianak",
+    "place_id": "ChIJ-W10RCFZHS4RFWVdZoYCb0Y",
+    "whatsapp": "6281358059191",
+    "theme": "teal",
+    "logo_url": "",
+    "is_demo": true,
+    "hints": [
+      "Dokternya ramah dan penjelasannya jelas",
+      "Klinik bersih, nyaman, dan pelayanannya cepat",
+      "Perawatan gigi nyaman dan sangat profesional"
+    ],
+    "issues": [
+      "Waktu tunggu",
+      "Pelayanan admin",
+      "Penjelasan tindakan",
+      "Kenyamanan ruang",
+      "Lainnya"
+    ]
+  },
+  "sentarum-dental": {
+    "name": "Sentarum Dental Care",
+    "subtitle": "Klinik Perawatan Gigi Pontianak",
+    "address": "Jl. Danau Sentarum, Sungai Bangkong, Pontianak",
+    "place_id": "ChIJ360kDBZZHS4RnttKxhWKFYs",
+    "whatsapp": "6285705684949",
+    "theme": "blue",
+    "logo_url": "",
+    "is_demo": true,
+    "hints": [
+      "Dokternya ramah dan hasil perawatannya rapi",
+      "Tempat bersih, nyaman, dan admin sangat membantu",
+      "Pelayanan cepat dan tidak sakit"
+    ],
+    "issues": [
+      "Waktu tunggu",
+      "Pelayanan admin",
+      "Penjelasan tindakan",
+      "Kenyamanan ruang",
+      "Lainnya"
+    ]
+  }
+}

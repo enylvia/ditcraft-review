@@ -1,17 +1,336 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DitCraft — Smart QR Review Demo</title>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+  <title>DitCraft — Solusi Digital Praktis &amp; Smart QR Review untuk Bisnis Lokal</title>
+  <meta name="description" content="Bantu klinik dan bisnis lokal mengumpulkan lebih banyak ulasan bintang 5 di Google Maps sambil menampung masukan pelanggan langsung ke WhatsApp. Sekali bayar, tanpa biaya bulanan.">
+  <link rel="icon" type="image/jpeg" href="./assets/ditcraft-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              900: '#1e3a8a',
+            },
+            accent: {
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --color-primary: #2563EB;
+      --color-background: #F8FAFC;
+      --color-foreground: #1E293B;
+      --color-muted-fg: #475569;
+      --color-border: #E2E8F0;
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--color-background);
+      color: var(--color-foreground);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .hero-glow {
+      background: radial-gradient(60% 50% at 50% 0%, rgba(37, 99, 235, 0.09) 0%, rgba(248, 250, 252, 0) 100%);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
-<body class="min-h-screen bg-slate-950 text-white flex items-center justify-center p-6" style="font-family: 'Plus Jakarta Sans', sans-serif;">
-  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center space-y-4 shadow-2xl">
-    <div class="inline-flex items-center px-3 py-1 rounded-full bg-sky-500/15 border border-sky-500/30 text-sky-400 text-xs font-bold">DitCraft</div>
-    <h1 class="text-2xl font-extrabold tracking-tight">Solusi Digital Praktis untuk Bisnis Lokal</h1>
-    <p class="text-sm text-slate-400">Halaman pratinjau interaktif Smart QR Review &amp; Micro-Tools untuk mitra bisnis lokal.</p>
-  </div>
+<body class="antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- ================= STICKY GLASS NAVBAR ================= -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center space-x-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-xl">
+        <img src="./assets/ditcraft-logo.jpg" alt="Logo DitCraft" class="w-9 h-9 rounded-xl object-cover border border-slate-200 shadow-xs">
+        <div class="leading-tight">
+          <span class="block text-base font-extrabold tracking-tight text-slate-900">DitCraft</span>
+          <span class="block text-[10px] font-semibold text-slate-500">Digital Craft · Bisnis Lokal</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center space-x-7 text-sm font-semibold text-slate-600" aria-label="Navigasi utama">
+        <a href="#cara-kerja" class="hover:text-brand-600 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-md px-1">Cara Kerja</a>
+        <a href="#keunggulan" class="hover:text-brand-600 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-md px-1">Keunggulan</a>
+        <a href="#harga" class="hover:text-brand-600 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 rounded-md px-1">Harga</a>
+      </nav>
+
+      <div class="flex items-center space-x-2.5">
+        <a href="./r/?c=demo-klinik" class="hidden sm:inline-flex items-center px-3.5 py-2 text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+          Coba Demo
+        </a>
+        <a href="https://wa.me/6285248055585?text=Halo%20Adit%20DitCraft%2C%20saya%20tertarik%20coba%20demo%20Smart%20QR%20Review%20untuk%20usaha%20saya." target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-4 py-2.5 text-xs font-bold text-white bg-brand-600 hover:bg-brand-700 rounded-xl shadow-sm shadow-brand-600/20 transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path></svg>
+          <span>Chat WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="top" class="hero-glow pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+      <!-- Left Copy -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-brand-50 border border-brand-100 text-brand-700 text-xs font-bold">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span>DitCraft Review · Khusus Klinik &amp; Bisnis Lokal</span>
+        </div>
+
+        <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-[1.15]">
+          Perbanyak Ulasan Bintang 5 Google Maps, Tangani Keluhan Pasien Lebih Cepat.
+        </h1>
+
+        <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
+          Sistem <strong>Smart QR Review</strong> untuk meja resepsionis. Pasien puas diarahkan langsung ke kotak ulasan Google Maps, sementara masukan yang kurang puas langsung masuk privat ke WhatsApp manajemen agar cepat dibereskan.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+          <a href="./r/?c=demo-klinik" class="inline-flex items-center justify-center space-x-2 px-6 py-3.5 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-brand-600/20 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+            <span>Coba Demo Interaktif</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </a>
+          <a href="https://wa.me/6285248055585?text=Halo%20Adit%20DitCraft%2C%20boleh%20buatin%20demo%20Smart%20QR%20Review%20gratis%20buat%20usaha%20saya%3F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center space-x-2 px-6 py-3.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-300 text-sm font-bold rounded-2xl shadow-xs transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+            <span>Minta Demo Gratis Atas Nama Usaha</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-semibold text-slate-500">
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Sekali bayar, tanpa biaya bulanan</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Lihat demo dulu, bayar setelah ACC</span>
+          </div>
+          <div class="flex items-center space-x-1.5">
+            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Tanpa install aplikasi</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Interactive Preview Mockup -->
+      <div class="lg:col-span-5">
+        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-2xl shadow-slate-200/80 p-5 sm:p-6 space-y-5 relative">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3.5">
+            <div class="flex items-center space-x-2.5">
+              <div class="w-9 h-9 rounded-xl bg-teal-50 border border-teal-100 text-teal-700 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+              </div>
+              <div>
+                <p class="text-xs font-extrabold text-slate-900">Alur Smart QR Review</p>
+                <p class="text-[11px] text-slate-500">Tampilan ringan di HP pelanggan</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Live Preview</span>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/70 text-center space-y-2">
+            <p class="text-xs font-bold text-slate-800">Bagaimana pelayanan kami hari ini?</p>
+            <div class="flex items-center justify-center space-x-1.5 text-amber-400" aria-hidden="true">
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200 space-y-1.5">
+              <div class="inline-flex items-center space-x-1 text-emerald-800 text-xs font-extrabold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                <span>4–5 Bintang</span>
+              </div>
+              <p class="text-[11px] text-emerald-900/80 leading-relaxed">Langsung buka kotak tulis ulasan Google Maps + tombol salin ide kalimat.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-1.5">
+              <div class="inline-flex items-center space-x-1 text-amber-900 text-xs font-extrabold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                <span>1–3 Bintang</span>
+              </div>
+              <p class="text-[11px] text-amber-950/80 leading-relaxed">Form masukan privat terkirim langsung ke WhatsApp manajemen untuk segera ditangani.</p>
+            </div>
+          </div>
+
+          <a href="./r/?c=demo-klinik" class="w-full py-3 px-4 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold rounded-xl transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600">
+            <span>Buka Halaman Demo Penuh</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================= HOW IT WORKS (3 STEPS) ================= -->
+  <section id="cara-kerja" class="py-16 sm:py-20 bg-white border-y border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Cara Kerja</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Tiga langkah simpel, cukup 10 detik bagi pasien.</h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">1</div>
+          <h3 class="text-base font-bold text-slate-900">Taruh Stand QR di Meja Kasir</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Kami siapkan desain stand QR A5 siap cetak memakai logo dan warna resmi klinik Anda. Pasien tinggal arahkan kamera HP tanpa download aplikasi.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">2</div>
+          <h3 class="text-base font-bold text-slate-900">Pasien Puas Langsung ke Maps</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Saat memilih 4–5 bintang, halaman langsung menampilkan contoh kalimat siap salin dan tombol sekali klik menuju kotak tulis ulasan Google Maps Anda.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-3">
+          <div class="w-10 h-10 rounded-xl bg-brand-600 text-white font-extrabold text-sm flex items-center justify-center shadow-xs">3</div>
+          <h3 class="text-base font-bold text-slate-900">Keluhan Masuk Privat ke WA</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Saat memilih 1–3 bintang, form masukan privat otomatis mengarah ke WhatsApp owner/admin agar masalah selesai lebih cepat sambil tetap mematuhi aturan Google.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= KEY FEATURES ================= -->
+  <section id="keunggulan" class="py-16 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Keunggulan</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Dirancang khusus untuk operasional bisnis lokal di Indonesia.</h2>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Sekali Bayar Selamanya</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Bebas tagihan langganan bulanan atau tahunan yang membebani kas operasional usaha.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Aman Kebijakan Google</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Dirancang dengan alur masukan yang rapi tanpa memblokir akses publik, sehingga profil Google Maps tetap aman.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Desain Stand QR Siap Print</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Termasuk file desain meja resepsionis ukuran A5 siap cetak memakai logo dan warna resmi klinik Anda.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          </div>
+          <h3 class="text-sm font-bold text-slate-900">Terima Beres 1 Hari</h3>
+          <p class="text-xs text-slate-600 leading-relaxed">Tidak perlu paham IT. Cukup kirim logo dan nomor WA penerima masukan, seluruh halaman langsung siap pakai.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRICING SECTION ================= -->
+  <section id="harga" class="py-16 sm:py-20 bg-white border-t border-slate-200/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-xl mx-auto">
+        <p class="text-xs font-bold uppercase tracking-wider text-brand-600">Harga Transparan</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1.5 tracking-tight">Satu harga, terima beres, tanpa biaya bulanan.</h2>
+        <p class="text-sm text-slate-600 mt-2">Lihat contoh jadi atas nama usaha Anda dulu secara gratis. Pembayaran dilakukan setelah versi final disetujui.</p>
+      </div>
+
+      <div class="mt-10 max-w-lg mx-auto bg-slate-50 rounded-3xl border-2 border-brand-600 p-6 sm:p-8 shadow-xl shadow-brand-600/10">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-sm font-extrabold text-slate-900">Paket Full Terima Beres</span>
+          <span class="px-3 py-1 rounded-full bg-brand-100 text-brand-700 text-[11px] font-extrabold">Promo 5 Klien Pertama</span>
+        </div>
+
+        <div class="mt-4 flex items-baseline space-x-2">
+          <span class="text-4xl font-extrabold text-slate-900 tracking-tight">Rp 149.000</span>
+          <span class="text-xs font-semibold text-slate-500">sekali bayar</span>
+        </div>
+
+        <ul class="mt-6 space-y-3 text-sm text-slate-700">
+          <li class="flex items-start space-x-2.5">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Link halaman <strong>Smart QR Review</strong> aktif permanen tanpa label demo</span>
+          </li>
+          <li class="flex items-start space-x-2.5">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Custom nama usaha, logo resmi, palet warna, dan tautan Google Maps langsung</span>
+          </li>
+          <li class="flex items-start space-x-2.5">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>Form masukan privat terhubung langsung ke WhatsApp owner/manajemen</span>
+          </li>
+          <li class="flex items-start space-x-2.5">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span>File desain <strong>Stand QR Meja Resepsionis A5</strong> siap cetak di percetakan terdekat</span>
+          </li>
+          <li class="flex items-start space-x-2.5">
+            <svg class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+            <span><strong>Bayar belakangan</strong> setelah demo final Anda lihat dan setujui</span>
+          </li>
+        </ul>
+
+        <div class="mt-7">
+          <a href="https://wa.me/6285248055585?text=Halo%20Adit%20DitCraft%2C%20saya%20mau%20minta%20dibuatkan%20demo%20Smart%20QR%20Review%20gratis%20untuk%20usaha%20saya." target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 bg-brand-600 hover:bg-brand-700 text-white text-sm font-bold rounded-2xl shadow-lg shadow-brand-600/20 transition-colors duration-200 flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2">
+            <span>Minta Demo Gratis via WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="py-10 border-t border-slate-200 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div class="flex items-center space-x-2.5">
+        <img src="./assets/ditcraft-logo.jpg" alt="DitCraft" class="w-6 h-6 rounded-lg object-cover">
+        <span class="font-bold text-slate-800">DitCraft</span>
+        <span>&middot; Solusi Digital Praktis untuk Bisnis Lokal</span>
+      </div>
+      <div class="flex items-center space-x-5 font-semibold">
+        <a href="./r/?c=demo-klinik" class="hover:text-brand-600 transition-colors">Demo Interaktif</a>
+        <a href="https://wa.me/6285248055585" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 transition-colors">WhatsApp (@ditcraft)</a>
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
