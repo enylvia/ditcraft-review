@@ -64,5 +64,28 @@
       "Kenyamanan ruang",
       "Lainnya"
     ]
+  },
+  "dians-glow": {
+    "name": "Dians Glow Clinic",
+    "subtitle": "Klinik Kecantikan & Perawatan Kulit",
+    "address": "Jl. Pangeran Natakusuma, Sungai Bangkong, Pontianak",
+    "place_id": "ChIJK2hkdfRZHS4RXPvM1Vmb1xI",
+    "whatsapp": "628115688008",
+    "theme": "rose",
+    "icon": "sparkle",
+    "logo_url": "",
+    "is_demo": true,
+    "hints": [
+      "Treatment-nya nyaman, terapisnya ramah, dan hasilnya langsung terasa",
+      "Klinik bersih, wangi, dan konsultasi dokternya sangat jelas",
+      "Pelayanan cepat, tempat estetik, dan perawatannya memuaskan"
+    ],
+    "issues": [
+      "Waktu tunggu",
+      "Pelayanan admin",
+      "Kenyamanan treatment",
+      "Penjelasan dokter/terapis",
+      "Lainnya"
+    ]
   }
 }

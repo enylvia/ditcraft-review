@@ -288,6 +288,16 @@
         bgPage: '#0D1714', bgCard: '#14231E', bgSubtle: '#0D1714', border: '#233A31',
         textMain: '#E6F0EB', textMuted: '#A7BBB1', accent: '#4FBF8B', accentHover: '#5FD09B',
         accentFg: '#0D1714', accentSoft: '#1A2D26', starIdle: '#233A31', starActive: '#4FBF8B'
+      },
+      rose: {
+        bgPage: '#FDF8F7', bgCard: '#FFFFFF', bgSubtle: '#FAF0EE', border: '#ECD9D5',
+        textMain: '#231618', textMuted: '#6D5257', accent: '#B55264', accentHover: '#9A4051',
+        accentFg: '#FFFFFF', accentSoft: '#FCEEF1', starIdle: '#E9D6D2', starActive: '#D49A2A'
+      },
+      gold: {
+        bgPage: '#FAF8F3', bgCard: '#FFFFFF', bgSubtle: '#FAF5E8', border: '#E8DEC4',
+        textMain: '#231F17', textMuted: '#5C5546', accent: '#A6863D', accentHover: '#8E702F',
+        accentFg: '#FFFFFF', accentSoft: '#FAF5E8', starIdle: '#E5DFCE', starActive: '#D4A537'
       }
     };
 
@@ -338,6 +348,8 @@
 
         if (clientCfg.logo_url) {
           document.getElementById('clinicLogoWrap').innerHTML = `<img src="${clientCfg.logo_url}" alt="Logo ${clientCfg.name}" class="w-full h-full object-contain bg-white p-1">`;
+        } else if (clientCfg.icon === 'sparkle') {
+          document.getElementById('clinicLogoWrap').innerHTML = `<svg class="w-6 h-6 accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>`;
         }
 
         document.getElementById('posClinicName').innerText = clientCfg.name;
