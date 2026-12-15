@@ -978,7 +978,7 @@
         <button
           type="button"
           data-theme-toggle
-          aria-label="Ganti ke mode terang"
+          aria-label="Ganti ke mode Light"
           class="btn-theme"
         >
           <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -988,7 +988,7 @@
             <circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.7" />
             <path d="M10 2.5v1.6M10 15.9v1.6M2.5 10h1.6M15.9 10h1.6M4.7 4.7l1.1 1.1M14.2 14.2l1.1 1.1M15.3 4.7l-1.1 1.1M5.8 14.2l-1.1 1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
           </svg>
-          <span class="btn-theme-label" data-theme-label>Terang</span>
+          <span class="btn-theme-label" data-theme-label>Light</span>
         </button>
 
         <a href="#harga" class="btn-primary header-cta">Minta Demo Gratis</a>
@@ -1331,9 +1331,9 @@
         const themeColor = document.getElementById('meta-theme-color');
         if (themeColor) themeColor.setAttribute('content', resolved === 'dark' ? '#09090B' : '#FFFFFF');
         document.querySelectorAll('[data-theme-toggle]').forEach((btn) => {
-          btn.setAttribute('aria-label', resolved === 'dark' ? 'Ganti ke mode terang' : 'Ganti ke mode gelap');
+          btn.setAttribute('aria-label', resolved === 'dark' ? 'Ganti ke mode Light' : 'Ganti ke mode Dark');
           const lbl = btn.querySelector('[data-theme-label]');
-          if (lbl) lbl.textContent = resolved === 'dark' ? 'Terang' : 'Gelap';
+          if (lbl) lbl.textContent = resolved === 'dark' ? 'Light' : 'Dark';
         });
         if (instant) {
           void document.documentElement.offsetHeight;
