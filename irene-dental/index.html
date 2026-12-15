@@ -3,210 +3,511 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Penilaian Layanan — Irene Dental Care by drg. Irene Roymond</title>
-  <meta name="description" content="Bagikan pengalaman perawatan Anda di Irene Dental Care by drg. Irene Roymond, Pontianak.">
+  <title>Penilaian Layanan — Irene Dental Care</title>
+  <meta name="description" content="Bagikan pengalaman perawatan Anda di Irene Dental Care — Dental Aesthetic & Implant, Pontianak.">
+  <meta name="theme-color" content="#FAF8F3">
+  <link rel="icon" type="image/png" href="./logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'] },
-          colors: {
-            dental: {
-              50: '#f0fdfa',
-              100: '#ccfbf1',
-              500: '#14b8a6',
-              600: '#0d9488',
-              700: '#0f766e',
-              900: '#134e4a',
-            }
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background: radial-gradient(circle at top, #f0fdfa 0%, #f8fafc 55%, #f1f5f9 100%);
+    :root {
+      --gold: #B39347;
+      --gold-dark: #947632;
+      --gold-light: #D5BA73;
+      --gold-soft: #FAF5E8;
+      --gold-border: #E8DEC4;
+      --ivory: #FAF8F3;
+      --ivory-deep: #F2ECE0;
+      --ink: #231F17;
+      --muted: #5C5546;
+      --subtle: #8C8472;
+      --star-active: #D4A537;
+      --star-idle: #E5DFCE;
     }
-    .star-btn { transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease; }
-    .star-btn:hover, .star-btn:active { transform: scale(1.18); }
-    .fade-in { animation: fadeInUp 0.28s ease-out forwards; }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(10px); }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #FFFFFF 0%, var(--ivory) 48%, var(--ivory-deep) 100%);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 1px solid var(--gold-border);
+      box-shadow: 0 18px 46px rgba(109, 90, 47, 0.10), 0 2px 6px rgba(35, 31, 23, 0.04);
+      overflow: hidden;
+    }
+
+    .top-bar {
+      height: 4px;
+      width: 100%;
+      background: linear-gradient(90deg, #967732 0%, #D4B96E 50%, #967732 100%);
+    }
+
+    /* Brand Header */
+    .clinic-header {
+      padding: 26px 24px 18px;
+      text-align: center;
+      background: #FFFFFF;
+    }
+    .clinic-logo {
+      width: 168px;
+      max-width: 68%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .gold-rule {
+      width: 44px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 12px auto 10px;
+    }
+    .clinic-address {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--subtle);
+      letter-spacing: 0.01em;
+    }
+    .clinic-address svg {
+      width: 13px;
+      height: 13px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Body */
+    .card-body {
+      padding: 6px 24px 26px;
+    }
+
+    .prompt-wrap {
+      text-align: center;
+    }
+    .eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin: 0 0 6px;
+    }
+    .question {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+      margin: 0;
+    }
+    .sub-hint {
+      font-size: 12.5px;
+      color: var(--subtle);
+      margin: 6px 0 0;
+    }
+
+    /* Stars */
+    .stars {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .star-btn {
+      background: none;
+      border: none;
+      padding: 5px;
+      cursor: pointer;
+      color: var(--star-idle);
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.15s ease;
+    }
+    .star-btn svg {
+      width: 40px;
+      height: 40px;
+      display: block;
+    }
+    .star-btn:hover, .star-btn:active { transform: scale(1.16); }
+    .star-btn.active { color: var(--star-active); }
+
+    .rating-label {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      min-height: 18px;
+      margin: 8px 0 0;
+      color: var(--subtle);
+    }
+    .rating-label.pos { color: var(--gold-dark); }
+    .rating-label.neg { color: #9A5B25; }
+
+    /* Flows */
+    .flow-box {
+      margin-top: 18px;
+      animation: fadeUp 0.28s ease-out forwards;
+    }
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
+    }
+
+    .thank-panel {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .thank-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #C9A958, #9D7D35);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      box-shadow: 0 6px 14px rgba(157, 125, 53, 0.28);
+    }
+    .thank-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 4px;
+    }
+    .thank-text {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* Quick copy chips */
+    .chips-head {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--subtle);
+      text-align: center;
+      margin: 0 0 8px;
+    }
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .hint-chip {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      background: #FAF8F3;
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      padding: 7px 11px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hint-chip:hover, .hint-chip:active {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--ink);
+    }
+    .copy-toast {
+      text-align: center;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin: -6px 0 12px;
+    }
+
+    /* Primary Buttons */
+    .btn-primary {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: linear-gradient(135deg, #BA9A4C 0%, #967732 100%);
+      box-shadow: 0 10px 22px rgba(150, 119, 50, 0.28);
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn-primary:hover { filter: brightness(1.04); }
+    .btn-primary:active { transform: translateY(1px); }
+
+    .btn-dark {
+      width: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 15px;
+      padding: 14px 18px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--ink);
+      box-shadow: 0 10px 20px rgba(35, 31, 23, 0.18);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .btn-dark:hover { background: #363024; }
+    .btn-dark:active { transform: translateY(1px); }
+
+    /* Negative flow */
+    .apology-panel {
+      background: #FDF7EE;
+      border: 1px solid #EED7B5;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .apology-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #5E3A13;
+      margin: 0 0 4px;
+    }
+    .apology-text {
+      font-size: 12px;
+      line-height: 1.5;
+      color: #785026;
+      margin: 0;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .issues-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+    .issue-chip {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      background: #FAF8F3;
+      border: 1px solid #E2D9C4;
+      border-radius: 11px;
+      padding: 7px 12px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .issue-chip.selected {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .field-input, .field-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: #FAF8F3;
+      border: 1px solid #DFD6C0;
+      border-radius: 12px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--gold);
+      background: #FFFFFF;
+    }
+    .field-textarea { resize: none; line-height: 1.5; }
+
+    .neutral-fallback {
+      text-align: center;
+      margin-top: 12px;
+    }
+    .neutral-fallback a {
+      font-size: 11.5px;
+      color: var(--subtle);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .neutral-fallback a:hover { color: var(--muted); }
+
+    /* Minimal Clinic Footer */
+    .card-footer {
+      padding: 13px 16px;
+      background: var(--ivory);
+      border-top: 1px solid #EFE7D5;
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.2px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--subtle);
+      white-space: nowrap;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col items-center justify-center px-4 py-6 text-slate-800 antialiased">
+<body>
 
-  <main class="w-full max-w-md bg-white rounded-3xl shadow-xl shadow-slate-200/70 border border-slate-200/80 overflow-hidden">
+  <main class="card">
+    <div class="top-bar"></div>
 
-    <!-- Clinic Header Banner -->
-    <div class="bg-gradient-to-br from-dental-700 via-dental-600 to-teal-500 px-6 pt-7 pb-6 text-center text-white relative overflow-hidden">
-      <div class="absolute -top-10 -right-10 w-36 h-36 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
-      <div class="absolute -bottom-12 -left-10 w-32 h-32 bg-teal-300/15 rounded-full blur-xl pointer-events-none"></div>
-
-      <!-- Clinic Emblem -->
-      <div class="w-16 h-16 mx-auto rounded-2xl bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg mb-3.5">
-        <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-2.6 0-4.2 1.2-5.3 1.2C5.2 4.2 4 5.8 4 8.2c0 3.3 1.6 6.2 2.4 9.5.4 1.6 1.2 2.8 2.2 2.8 1.1 0 1.4-1.7 1.9-3.5.3-1 .8-1.5 1.5-1.5s1.2.5 1.5 1.5c.5 1.8.8 3.5 1.9 3.5 1 0 1.8-1.2 2.2-2.8.8-3.3 2.4-6.2 2.4-9.5 0-2.4-1.2-4-2.7-4-1.1 0-2.7-1.2-5.3-1.2z"/>
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15.5 7.5l.5 1 .5-1 1-.5-1-.5-.5-1-.5 1-1 .5 1 .5z" fill="currentColor"/>
+    <!-- Clinic Brand Header -->
+    <header class="clinic-header">
+      <img src="./logo.png" alt="Irene Dental Care — Dental Aesthetic &amp; Implant" class="clinic-logo">
+      <div class="gold-rule"></div>
+      <div class="clinic-address">
+        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
         </svg>
-      </div>
-
-      <h1 class="text-xl font-extrabold tracking-tight leading-snug">Irene Dental Care</h1>
-      <p class="text-xs font-semibold text-teal-100 mt-0.5">by drg. Irene Roymond</p>
-      <div class="inline-flex items-center space-x-1 mt-2.5 px-3 py-1 rounded-full bg-white/15 text-[11px] font-medium text-white/95">
-        <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
         <span>Jl. Putri Dara Nante No. 60c, Pontianak</span>
       </div>
-    </div>
+    </header>
 
-    <!-- Rating Selector Section -->
-    <div class="px-6 py-6">
-      <div class="text-center">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-dental-600">Penilaian Layanan Pasien</p>
-        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mt-1 leading-snug">Bagaimana pengalaman perawatan Anda hari ini?</h2>
-        <p class="text-xs text-slate-500 mt-1">Ketuk bintang di bawah untuk memberikan penilaian</p>
+    <!-- Rating & Interactive Flows -->
+    <section class="card-body">
+      <div class="prompt-wrap">
+        <p class="eyebrow">Penilaian Layanan Pasien</p>
+        <h1 class="question">Bagaimana pengalaman perawatan Anda hari ini?</h1>
+        <p class="sub-hint">Ketuk bintang di bawah untuk memberikan penilaian</p>
       </div>
 
-      <!-- 5 Interactive Stars -->
-      <div class="flex items-center justify-center space-x-2 sm:space-x-3 mt-5" id="starContainer" role="radiogroup" aria-label="Pilih rating bintang">
-        <button type="button" onclick="selectRating(1)" onmouseenter="previewRating(1)" onmouseleave="resetPreview()" data-star="1" class="star-btn p-1.5 text-slate-200 focus:outline-none" aria-label="1 Bintang">
-          <svg class="w-10 h-10 sm:w-11 sm:h-11" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      <div class="stars" id="starContainer" role="radiogroup" aria-label="Pilih rating bintang">
+        <button type="button" class="star-btn" data-star="1" onclick="selectRating(1)" onmouseenter="previewRating(1)" onmouseleave="resetPreview()" aria-label="1 Bintang">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </button>
-        <button type="button" onclick="selectRating(2)" onmouseenter="previewRating(2)" onmouseleave="resetPreview()" data-star="2" class="star-btn p-1.5 text-slate-200 focus:outline-none" aria-label="2 Bintang">
-          <svg class="w-10 h-10 sm:w-11 sm:h-11" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <button type="button" class="star-btn" data-star="2" onclick="selectRating(2)" onmouseenter="previewRating(2)" onmouseleave="resetPreview()" aria-label="2 Bintang">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </button>
-        <button type="button" onclick="selectRating(3)" onmouseenter="previewRating(3)" onmouseleave="resetPreview()" data-star="3" class="star-btn p-1.5 text-slate-200 focus:outline-none" aria-label="3 Bintang">
-          <svg class="w-10 h-10 sm:w-11 sm:h-11" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <button type="button" class="star-btn" data-star="3" onclick="selectRating(3)" onmouseenter="previewRating(3)" onmouseleave="resetPreview()" aria-label="3 Bintang">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </button>
-        <button type="button" onclick="selectRating(4)" onmouseenter="previewRating(4)" onmouseleave="resetPreview()" data-star="4" class="star-btn p-1.5 text-slate-200 focus:outline-none" aria-label="4 Bintang">
-          <svg class="w-10 h-10 sm:w-11 sm:h-11" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <button type="button" class="star-btn" data-star="4" onclick="selectRating(4)" onmouseenter="previewRating(4)" onmouseleave="resetPreview()" aria-label="4 Bintang">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </button>
-        <button type="button" onclick="selectRating(5)" onmouseenter="previewRating(5)" onmouseleave="resetPreview()" data-star="5" class="star-btn p-1.5 text-slate-200 focus:outline-none" aria-label="5 Bintang">
-          <svg class="w-10 h-10 sm:w-11 sm:h-11" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        <button type="button" class="star-btn" data-star="5" onclick="selectRating(5)" onmouseenter="previewRating(5)" onmouseleave="resetPreview()" aria-label="5 Bintang">
+          <svg fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
         </button>
       </div>
 
-      <p id="ratingLabel" class="text-center text-xs font-bold text-slate-400 mt-2 h-4">&nbsp;</p>
+      <p id="ratingLabel" class="rating-label">&nbsp;</p>
 
-      <!-- ================= POSITIVE FLOW (4-5 STARS -> GOOGLE MAPS) ================= -->
-      <div id="positiveBox" class="hidden mt-5 fade-in space-y-4">
-        <div class="p-4 rounded-2xl bg-dental-50 border border-dental-100 text-center space-y-1.5">
-          <div class="w-10 h-10 rounded-full bg-dental-600 text-white flex items-center justify-center mx-auto shadow-sm">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+      <!-- 4-5 STARS -> GOOGLE MAPS -->
+      <div id="positiveBox" class="flow-box hidden">
+        <div class="thank-panel">
+          <div class="thank-icon">
+            <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+            </svg>
           </div>
-          <h3 class="text-sm font-extrabold text-dental-900">Terima kasih atas kepercayaannya!</h3>
-          <p class="text-xs text-slate-600 leading-relaxed">Senang sekali Anda puas dengan perawatan di <strong>Irene Dental Care</strong>. Bantu pasien lain menemukan kami dengan membagikan ulasan singkat di Google Maps.</p>
+          <h2 class="thank-title">Terima kasih atas kepercayaan Anda!</h2>
+          <p class="thank-text">Senang sekali Anda puas dengan perawatan di <strong>Irene Dental Care</strong>. Ulasan singkat Anda di Google Maps sangat berarti bagi kami.</p>
         </div>
 
-        <!-- Optional Quick-Copy Review Helper Chips -->
-        <div class="space-y-2">
-          <p class="text-[11px] font-bold text-slate-500 text-center">Bingung mau nulis apa? Ketuk untuk salin cepat:</p>
-          <div class="flex flex-wrap justify-center gap-1.5">
-            <button type="button" onclick="copyReviewHint(this)" class="text-[11px] px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-dental-50 text-slate-700 hover:text-dental-700 border border-slate-200 hover:border-dental-200 font-medium transition">Dokternya ramah &amp; penjelasannya jelas</button>
-            <button type="button" onclick="copyReviewHint(this)" class="text-[11px] px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-dental-50 text-slate-700 hover:text-dental-700 border border-slate-200 hover:border-dental-200 font-medium transition">Klinik bersih, nyaman &amp; pelayanannya cepat</button>
-            <button type="button" onclick="copyReviewHint(this)" class="text-[11px] px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-dental-50 text-slate-700 hover:text-dental-700 border border-slate-200 hover:border-dental-200 font-medium transition">Perawatan gigi nyaman &amp; sangat profesional</button>
-          </div>
-          <p id="copyToast" class="hidden text-center text-[11px] font-bold text-dental-600">Teks tersalin! Tinggal tempel (paste) di Google Maps.</p>
+        <p class="chips-head">Ketuk contoh di bawah untuk menyalin ulasan:</p>
+        <div class="chips-wrap">
+          <button type="button" class="hint-chip" onclick="copyReviewHint(this)">Dokternya ramah, sabar, dan penjelasannya jelas</button>
+          <button type="button" class="hint-chip" onclick="copyReviewHint(this)">Klinik bersih, nyaman, dan sangat profesional</button>
+          <button type="button" class="hint-chip" onclick="copyReviewHint(this)">Hasil perawatan rapi dan pelayanannya memuaskan</button>
         </div>
+        <p id="copyToast" class="copy-toast hidden">Teks tersalin! Tinggal tempel (paste) di Google Maps.</p>
 
-        <a href="https://search.google.com/local/writereview?placeid=ChIJ-W10RCFZHS4RFWVdZoYCb0Y" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-5 bg-dental-600 hover:bg-dental-700 text-white font-bold text-sm rounded-2xl shadow-lg shadow-dental-600/25 transition flex items-center justify-center space-x-2">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/></svg>
-          <span>Tulis Ulasan Bintang 5 di Google Maps</span>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJ-W10RCFZHS4RFWVdZoYCb0Y" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+          </svg>
+          <span>Tulis Ulasan di Google Maps</span>
         </a>
       </div>
 
-      <!-- ================= PRIVATE FEEDBACK FLOW (1-3 STARS -> WHATSAPP OWNER) ================= -->
-      <div id="negativeBox" class="hidden mt-5 fade-in space-y-4">
-        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 space-y-1">
-          <h3 class="text-sm font-extrabold text-amber-950">Mohon maaf atas ketidaknyamanannya</h3>
-          <p class="text-xs text-amber-900/80 leading-relaxed">Masukan Anda akan langsung diterima secara <strong>privat oleh manajemen Irene Dental Care</strong> agar bisa segera kami perbaiki.</p>
+      <!-- 1-3 STARS -> PRIVATE WHATSAPP MANAGEMENT -->
+      <div id="negativeBox" class="flow-box hidden">
+        <div class="apology-panel">
+          <h2 class="apology-title">Mohon maaf atas ketidaknyamanannya</h2>
+          <p class="apology-text">Masukan Anda akan diterima langsung secara <strong>privat oleh manajemen Irene Dental Care</strong> agar segera kami tindaklanjuti.</p>
         </div>
 
-        <div class="space-y-2">
-          <label class="block text-xs font-bold text-slate-700">Bagian apa yang perlu kami perbaiki?</label>
-          <div class="flex flex-wrap gap-1.5" id="issueChips">
-            <button type="button" onclick="toggleIssue(this, 'Waktu tunggu')" class="issue-chip text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 font-medium transition">Waktu tunggu</button>
-            <button type="button" onclick="toggleIssue(this, 'Pelayanan resepsionis')" class="issue-chip text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 font-medium transition">Pelayanan admin</button>
-            <button type="button" onclick="toggleIssue(this, 'Penjelasan tindakan')" class="issue-chip text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 font-medium transition">Penjelasan tindakan</button>
-            <button type="button" onclick="toggleIssue(this, 'Kenyamanan ruang')" class="issue-chip text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 font-medium transition">Kenyamanan ruang</button>
-            <button type="button" onclick="toggleIssue(this, 'Lainnya')" class="issue-chip text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 font-medium transition">Lainnya</button>
-          </div>
+        <label class="field-label">Bagian apa yang perlu kami perbaiki?</label>
+        <div class="issues-wrap" id="issueChips">
+          <button type="button" class="issue-chip" onclick="toggleIssue(this, 'Waktu tunggu')">Waktu tunggu</button>
+          <button type="button" class="issue-chip" onclick="toggleIssue(this, 'Pelayanan admin')">Pelayanan admin</button>
+          <button type="button" class="issue-chip" onclick="toggleIssue(this, 'Penjelasan tindakan')">Penjelasan tindakan</button>
+          <button type="button" class="issue-chip" onclick="toggleIssue(this, 'Kenyamanan ruang')">Kenyamanan ruang</button>
+          <button type="button" class="issue-chip" onclick="toggleIssue(this, 'Lainnya')">Lainnya</button>
         </div>
 
-        <div class="space-y-2.5">
-          <input type="text" id="fbName" placeholder="Nama Anda (opsional)" class="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dental-500">
-          <textarea id="fbMessage" rows="3" placeholder="Ceritakan singkat masukan Anda agar kami bisa segera menindaklanjuti..." class="w-full text-xs px-3.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-dental-500 resize-none"></textarea>
+        <div class="input-group">
+          <input type="text" id="fbName" class="field-input" placeholder="Nama Anda (opsional)">
+          <textarea id="fbMessage" rows="3" class="field-textarea" placeholder="Ceritakan singkat masukan Anda agar dapat segera kami perbaiki..."></textarea>
         </div>
 
-        <button type="button" onclick="sendPrivateFeedback()" class="w-full py-3.5 px-5 bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm rounded-2xl shadow-lg transition flex items-center justify-center space-x-2">
-          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+        <button type="button" class="btn-dark" onclick="sendPrivateFeedback()">
+          <svg width="16" height="16" fill="none" stroke="#D5BA73" viewBox="0 0 24 24" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"/>
+            <path d="M22 2l-7 20-4-9-9-4 20-7z"/>
+          </svg>
           <span>Kirim Masukan Privat ke Manajemen</span>
         </button>
 
-        <div class="text-center pt-1">
-          <a href="https://search.google.com/local/writereview?placeid=ChIJ-W10RCFZHS4RFWVdZoYCb0Y" target="_blank" rel="noopener noreferrer" class="text-[11px] font-medium text-slate-400 hover:text-slate-600 underline underline-offset-2 transition">
+        <div class="neutral-fallback">
+          <a href="https://search.google.com/local/writereview?placeid=ChIJ-W10RCFZHS4RFWVdZoYCb0Y" target="_blank" rel="noopener noreferrer">
             Atau tetap tulis ulasan publik di Google Maps
           </a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Footer + QR Stand Preview Trigger -->
-    <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-between text-[11px]">
-      <button type="button" onclick="openQRStandModal()" class="font-bold text-dental-700 hover:text-dental-900 inline-flex items-center space-x-1.5 transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
-        <span>Lihat Contoh Stand QR Kasir</span>
-      </button>
-      <span class="text-slate-400 font-semibold">Demo · DitCraft</span>
-    </div>
+    <footer class="card-footer">
+      Irene Dental Care · Dental Aesthetic &amp; Implant
+    </footer>
   </main>
-
-  <!-- ================= MODAL: CONTOH DESAIN STAND QR MEJA KASIR ================= -->
-  <div id="qrStandModal" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border border-slate-200 fade-in">
-      <div class="px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-        <span class="text-xs font-extrabold text-slate-800">Pratinjau Stand QR Meja Resepsionis</span>
-        <button type="button" onclick="closeQRStandModal()" class="text-slate-400 hover:text-slate-700 p-1">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-        </button>
-      </div>
-
-      <!-- Printable A5 Stand Card Preview -->
-      <div class="p-6 text-center bg-gradient-to-b from-dental-50 via-white to-white space-y-4">
-        <div>
-          <span class="inline-block px-3 py-1 rounded-full bg-dental-100 text-dental-700 text-[10px] font-extrabold uppercase tracking-wider">Puas dengan Perawatan Kami?</span>
-          <h3 class="text-lg font-extrabold text-slate-900 mt-2">Irene Dental Care</h3>
-          <p class="text-xs font-semibold text-dental-700">by drg. Irene Roymond</p>
-        </div>
-
-        <div class="p-4 bg-white rounded-2xl border-2 border-dental-600/20 shadow-md inline-block">
-          <img id="qrCodeImg" src="" alt="QR Code Irene Dental Care" class="w-44 h-44 mx-auto rounded-lg">
-        </div>
-
-        <div class="space-y-1">
-          <div class="flex items-center justify-center space-x-1 text-amber-400">
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-          </div>
-          <p class="text-xs font-bold text-slate-800">Scan QR di atas menggunakan kamera HP</p>
-          <p class="text-[11px] text-slate-500">Hanya butuh 10 detik untuk bantu kami melayani lebih baik</p>
-        </div>
-
-        <p class="text-[10px] text-slate-400 pt-2 border-t border-slate-100">Desain final menyesuaikan logo &amp; warna resmi klinik (PDF/PNG siap cetak A5/Akrilik)</p>
-      </div>
-    </div>
-  </div>
 
   <script>
     let currentRating = 0;
@@ -222,13 +523,7 @@
     function paintStars(count) {
       document.querySelectorAll('#starContainer button').forEach(btn => {
         const s = parseInt(btn.dataset.star, 10);
-        if (s <= count) {
-          btn.classList.remove('text-slate-200');
-          btn.classList.add('text-amber-400');
-        } else {
-          btn.classList.add('text-slate-200');
-          btn.classList.remove('text-amber-400');
-        }
+        btn.classList.toggle('active', s <= count);
       });
     }
 
@@ -247,13 +542,10 @@
       paintStars(n);
       const lbl = document.getElementById('ratingLabel');
       lbl.innerText = labels[n];
-      lbl.className = n >= 4
-        ? 'text-center text-xs font-bold text-dental-600 mt-2 h-4'
-        : 'text-center text-xs font-bold text-amber-600 mt-2 h-4';
+      lbl.className = n >= 4 ? 'rating-label pos' : 'rating-label neg';
 
       const pos = document.getElementById('positiveBox');
       const neg = document.getElementById('negativeBox');
-
       if (n >= 4) {
         neg.classList.add('hidden');
         pos.classList.remove('hidden');
@@ -276,10 +568,10 @@
     function toggleIssue(btn, label) {
       if (selectedIssues.has(label)) {
         selectedIssues.delete(label);
-        btn.className = 'issue-chip text-xs px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 font-medium transition';
+        btn.classList.remove('selected');
       } else {
         selectedIssues.add(label);
-        btn.className = 'issue-chip text-xs px-3 py-1.5 rounded-xl bg-slate-900 text-white border border-slate-900 font-bold transition';
+        btn.classList.add('selected');
       }
     }
 
@@ -288,25 +580,15 @@
       const msg = (document.getElementById('fbMessage').value || '').trim();
       const issues = Array.from(selectedIssues).join(', ') || 'Masukan Umum';
 
-      let text = `Halo Manajemen Irene Dental Care, ada masukan privat dari pasien:\n\n`;
-      text += `Penilaian: ${currentRating}/5 Bintang\n`;
-      text += `Topik: ${issues}\n`;
-      if (name) text += `Nama Pasien: ${name}\n`;
-      if (msg) text += `Catatan: ${msg}\n`;
-      text += `\n(Dikirim otomatis lewat Smart QR Feedback)`;
+      let text = 'Halo Manajemen Irene Dental Care, ada masukan privat dari pasien:\n\n';
+      text += 'Penilaian: ' + currentRating + '/5 Bintang\n';
+      text += 'Topik: ' + issues + '\n';
+      if (name) text += 'Nama Pasien: ' + name + '\n';
+      if (msg) text += 'Catatan: ' + msg + '\n';
+      text += '\n(Dikirim lewat QR Penilaian Layanan)';
 
-      const waUrl = `https://wa.me/6281358059191?text=${encodeURIComponent(text)}`;
+      const waUrl = 'https://wa.me/6281358059191?text=' + encodeURIComponent(text);
       window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }
-
-    function openQRStandModal() {
-      const targetUrl = window.location.href;
-      document.getElementById('qrCodeImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=${encodeURIComponent(targetUrl)}`;
-      document.getElementById('qrStandModal').classList.remove('hidden');
-    }
-
-    function closeQRStandModal() {
-      document.getElementById('qrStandModal').classList.add('hidden');
     }
   </script>
 </body>

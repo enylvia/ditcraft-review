@@ -23,13 +23,13 @@
   },
   "irene-dental": {
     "name": "Irene Dental Care",
-    "subtitle": "by drg. Irene Roymond",
+    "subtitle": "Dental Aesthetic & Implant",
     "address": "Jl. Putri Dara Nante No. 60c, Pontianak",
     "place_id": "ChIJ-W10RCFZHS4RFWVdZoYCb0Y",
     "whatsapp": "6281358059191",
-    "theme": "teal",
-    "logo_url": "",
-    "is_demo": true,
+    "theme": "gold",
+    "logo_url": "/irene-dental/logo.png",
+    "is_demo": false,
     "hints": [
       "Dokternya ramah dan penjelasannya jelas",
       "Klinik bersih, nyaman, dan pelayanannya cepat",
