@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Penilaian Layanan — DitCraft Review</title>
+  <title>Penilaian Layanan · DitCraft Review</title>
   <link rel="icon" type="image/jpeg" href="../assets/ditcraft-logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,13 +64,12 @@
     .star-btn.active { color: var(--star-active); }
     .star-btn:hover, .star-btn:active { transform: scale(1.12); }
 
-    .fade-in { animation: fadeInUp 200ms cubic-bezier(0.2, 0, 0, 1) forwards; }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-in { animation: fadeInUp 200ms cubic-bezier(0.2, 0, 0, 1) forwards; }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
     }
     @media print {
       @page { size: A5 portrait; margin: 10mm; }
@@ -168,7 +167,7 @@
           <div class="space-y-2">
             <p class="font-mono text-[11px] muted-text">Ketuk ide kalimat untuk salin cepat:</p>
             <div id="reviewHintsWrap" class="flex flex-wrap gap-1.5"></div>
-            <p id="copyToast" class="hidden font-mono text-[11px] accent-text">Tersalin — tinggal paste di Google Maps.</p>
+            <p id="copyToast" class="hidden font-mono text-[11px] accent-text">Tersalin, tinggal tempel di Google Maps.</p>
           </div>
 
           <a id="mapsReviewBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full min-h-[46px] px-5 py-3 accent-bg font-body font-semibold text-[14px] rounded-lg transition-colors duration-150 flex items-center justify-center gap-2 cursor-pointer">
@@ -214,12 +213,13 @@
       </div>
 
       <!-- Footer -->
-      <div class="px-6 py-3.5 subtle-surface border-t hairline-border flex items-center justify-between text-[12px]">
-        <button type="button" onclick="openQRStandModal()" class="font-mono text-[11px] font-bold accent-text hover:opacity-80 inline-flex items-center gap-1.5 cursor-pointer">
+      <div class="px-6 py-2 subtle-surface border-t hairline-border flex items-center justify-between gap-2 text-[12px]">
+        <button type="button" onclick="openQRStandModal()" class="min-h-[44px] font-mono text-[11px] font-bold accent-text hover:opacity-80 inline-flex items-center gap-1.5 cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
           <span>Stand QR A5</span>
         </button>
-        <span id="demoBadge" class="font-mono text-[11px] muted-text">Demo · DitCraft</span>
+        <a id="demoBadge" href="../" class="min-h-[44px] inline-flex items-center font-mono text-[11px] muted-text hover:underline underline-offset-2 text-right">Demo · DitCraft</a>
+        <span id="whitelabelBadge" class="hidden min-h-[44px] items-center font-mono text-[11px] muted-text text-right"></span>
       </div>
     </div>
   </main>
@@ -227,9 +227,9 @@
   <!-- ================= PRINTABLE SWISS-EDITORIAL A5 STAND QR MODAL ================= -->
   <div id="qrStandModal" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div id="qrStandInner" class="bg-white text-[#0D1714] rounded-xl max-w-sm w-full overflow-hidden shadow-2xl border border-[#D7E3DD] fade-in">
-      <div id="qrModalChrome" class="px-5 py-3 bg-[#F6F9F8] border-b border-[#D7E3DD] flex items-center justify-between">
+      <div id="qrModalChrome" class="px-5 py-2 bg-[#F6F9F8] border-b border-[#D7E3DD] flex items-center justify-between">
         <span class="font-mono text-[11px] font-bold text-[#0D1714]">STAND QR RESEPSIONIS · A5</span>
-        <button type="button" onclick="closeQRStandModal()" class="text-[#4D645B] hover:text-[#0D1714] p-1 cursor-pointer" aria-label="Tutup">
+        <button type="button" onclick="closeQRStandModal()" class="text-[#4D645B] hover:text-[#0D1714] min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer" aria-label="Tutup">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
@@ -256,6 +256,7 @@
           </div>
           <p class="font-headline text-[14px] font-semibold text-[#0D1714]">Scan QR menggunakan kamera HP Anda</p>
           <p class="text-[12px] text-[#4D645B]">Bantu kami melayani lebih baik dalam 10 detik.</p>
+          <p id="qrCreditNote" class="font-mono text-[10px] tracking-wide text-[#4D645B] pt-1">Smart QR · review.acrossthis.net</p>
         </div>
 
         <div id="qrModalActions" class="pt-4 border-t border-[#D7E3DD]">
@@ -341,7 +342,7 @@
         if (!clientCfg) throw new Error('client missing');
 
         applyTheme(clientCfg.theme || 'teal');
-        document.title = `Penilaian Layanan — ${clientCfg.name}`;
+        document.title = `Penilaian Layanan · ${clientCfg.name}`;
         document.getElementById('clinicName').innerText = clientCfg.name;
         document.getElementById('clinicSubtitle').innerText = clientCfg.subtitle || '';
         document.getElementById('clinicAddress').innerText = clientCfg.address || '';
@@ -367,7 +368,7 @@
         (clientCfg.hints || []).forEach(h => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'text-[12px] px-3 py-1.5 rounded-lg subtle-surface border font-medium transition-opacity hover:opacity-80 cursor-pointer text-left';
+          btn.className = 'min-h-[44px] text-[12px] px-3 py-2 rounded-lg subtle-surface border font-medium transition-opacity hover:opacity-80 cursor-pointer text-left inline-flex items-center';
           btn.innerText = h;
           btn.onclick = () => copyReviewHint(h);
           hintsWrap.appendChild(btn);
@@ -377,14 +378,27 @@
         (clientCfg.issues || ['Pelayanan', 'Waktu tunggu', 'Fasilitas', 'Lainnya']).forEach(label => {
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = 'text-[12px] px-3 py-1.5 rounded-lg subtle-surface border font-medium transition-colors cursor-pointer';
+          btn.className = 'min-h-[44px] text-[12px] px-3 py-2 rounded-lg subtle-surface border font-medium transition-colors cursor-pointer inline-flex items-center';
           btn.innerText = label;
           btn.onclick = () => toggleIssue(btn, label);
           issuesWrap.appendChild(btn);
         });
 
-        if (!clientCfg.is_demo) {
-          document.getElementById('demoBadge').innerText = clientCfg.name;
+        const demoBadge = document.getElementById('demoBadge');
+        const whitelabelBadge = document.getElementById('whitelabelBadge');
+        const qrCreditNote = document.getElementById('qrCreditNote');
+        if (clientCfg.whitelabel) {
+          demoBadge.classList.add('hidden');
+          demoBadge.classList.remove('inline-flex');
+          whitelabelBadge.innerText = clientCfg.name;
+          whitelabelBadge.classList.remove('hidden');
+          whitelabelBadge.classList.add('inline-flex');
+          if (qrCreditNote) qrCreditNote.classList.add('hidden');
+        } else if (!clientCfg.is_demo) {
+          demoBadge.innerText = 'Smart QR · DitCraft';
+          demoBadge.href = 'https://review.acrossthis.net/';
+          demoBadge.target = '_blank';
+          demoBadge.rel = 'noopener noreferrer';
         }
 
         document.getElementById('loadingView').classList.add('hidden');
@@ -437,10 +451,10 @@
     function toggleIssue(btn, label) {
       if (selectedIssues.has(label)) {
         selectedIssues.delete(label);
-        btn.className = 'text-[12px] px-3 py-1.5 rounded-lg subtle-surface border font-medium transition-colors cursor-pointer';
+        btn.className = 'min-h-[44px] text-[12px] px-3 py-2 rounded-lg subtle-surface border font-medium transition-colors cursor-pointer inline-flex items-center';
       } else {
         selectedIssues.add(label);
-        btn.className = 'text-[12px] px-3 py-1.5 rounded-lg accent-bg border border-transparent font-semibold transition-colors cursor-pointer';
+        btn.className = 'min-h-[44px] text-[12px] px-3 py-2 rounded-lg accent-bg border border-transparent font-semibold transition-colors cursor-pointer inline-flex items-center';
       }
     }
 
