@@ -256,7 +256,6 @@
           </div>
           <p class="font-headline text-[14px] font-semibold text-[#0D1714]">Scan QR menggunakan kamera HP Anda</p>
           <p class="text-[12px] text-[#4D645B]">Bantu kami melayani lebih baik dalam 10 detik.</p>
-          <p id="qrCreditNote" class="font-mono text-[10px] tracking-wide text-[#4D645B] pt-1">Smart QR · review.acrossthis.net</p>
         </div>
 
         <div id="qrModalActions" class="pt-4 border-t border-[#D7E3DD]">
@@ -386,14 +385,12 @@
 
         const demoBadge = document.getElementById('demoBadge');
         const whitelabelBadge = document.getElementById('whitelabelBadge');
-        const qrCreditNote = document.getElementById('qrCreditNote');
         if (clientCfg.whitelabel) {
           demoBadge.classList.add('hidden');
           demoBadge.classList.remove('inline-flex');
           whitelabelBadge.innerText = clientCfg.name;
           whitelabelBadge.classList.remove('hidden');
           whitelabelBadge.classList.add('inline-flex');
-          if (qrCreditNote) qrCreditNote.classList.add('hidden');
         } else if (!clientCfg.is_demo) {
           demoBadge.innerText = 'Smart QR · DitCraft';
           demoBadge.href = 'https://review.acrossthis.net/';
