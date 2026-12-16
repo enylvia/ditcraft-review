@@ -87,5 +87,28 @@
       "Penjelasan dokter/terapis",
       "Lainnya"
     ]
+  },
+  "flower-beauty": {
+    "name": "Flower Beauty Clinic",
+    "subtitle": "Klinik Kecantikan & Perawatan Kulit",
+    "address": "Jl. Teuku Umar No. 12e, Kota Tinggi, Pekanbaru",
+    "place_id": "ChIJrahYbROs1TERnhHRXkVQ96Q",
+    "whatsapp": "6281280000530",
+    "theme": "rose",
+    "icon": "sparkle",
+    "logo_url": "",
+    "is_demo": true,
+    "hints": [
+      "Treatment-nya nyaman, terapisnya ramah, dan hasilnya langsung terasa",
+      "Klinik bersih, wangi, dan konsultasi dokternya sangat jelas",
+      "Pelayanan cepat, tempat nyaman, dan perawatannya memuaskan"
+    ],
+    "issues": [
+      "Waktu tunggu",
+      "Pelayanan admin",
+      "Kenyamanan treatment",
+      "Penjelasan dokter/terapis",
+      "Lainnya"
+    ]
   }
 }
