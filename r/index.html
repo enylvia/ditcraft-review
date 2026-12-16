@@ -582,12 +582,19 @@
 
     async function initClient() {
       const params = new URLSearchParams(window.location.search);
+      const shortKey = (params.get('k') || '').trim().toLowerCase();
       const inlineRaw = params.get('d');
       const styleOverride = params.get('s');
       const themeOverride = params.get('t');
 
       try {
-        if (inlineRaw) {
+        if (shortKey) {
+          const res = await fetch(`https://ditcraft.acrossthis.net/api/demo/q/${encodeURIComponent(shortKey)}`);
+          if (!res.ok) throw new Error('short link missing');
+          const data = await res.json();
+          if (!data || !data.payload) throw new Error('invalid short link payload');
+          clientCfg = buildConfigFromInline(data.payload);
+        } else if (inlineRaw) {
           const decoded = decodeBase64UrlJSON(inlineRaw);
           clientCfg = buildConfigFromInline(decoded);
         } else {
